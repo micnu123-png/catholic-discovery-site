@@ -35,6 +35,24 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
+
+<script>
+  (() => {
+    const FEAST_DATE = "2026-11-22";
+
+    const todayInGhana = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Accra",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date());
+
+    if (todayInGhana !== FEAST_DATE) {
+      window.location.replace("./index.html");
+    }
+  })();
+</script>
+
 <body>
   <div class="topline" aria-hidden="true"></div>
   <header class="site-header">

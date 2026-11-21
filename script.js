@@ -1,31 +1,33 @@
 
 
+
 "use strict";
 
-// CHRIST THE KING - TEST MODE
-
 (() => {
-  const TEST_DATE = "2026-11-22";
+  const FEAST_DATE = "2026-11-22";
 
-  const page = window.location.pathname
-    .split("/")
-    .pop()
-    .toLowerCase();
+  // Always calculate the date using Ghana time.
+  const todayInGhana = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Accra",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
 
-  // Never redirect from the Feast homepage
-  if (page === "christ-the-king.html") {
-    console.log("Feast homepage active. Redirect disabled.");
-    return;
+  const currentPage = window.location.pathname;
+  const isFeastPage = currentPage.endsWith("/christ-the-king.html");
+  const isHomePage =
+    currentPage.endsWith("/") ||
+    currentPage.endsWith("/index.html");
+
+  // On the feast day, redirect the normal homepage.
+  if (todayInGhana === FEAST_DATE && isHomePage) {
+    window.location.replace("./christ-the-king.html");
   }
 
-  // Only redirect from index.html
-  if (page === "" || page === "index.html") {
-    if (TEST_DATE === "2026-11-22") {
-      console.log("Redirecting to Feast homepage...");
-      window.location.replace(
-        new URL("christ-the-king.html", window.location.href).href
-      );
-    }
+  // After the feast day, restore the normal homepage.
+  if (todayInGhana !== FEAST_DATE && isFeastPage) {
+    window.location.replace("./index.html");
   }
 })();
 
