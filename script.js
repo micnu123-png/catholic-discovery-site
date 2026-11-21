@@ -1,5 +1,39 @@
 
+
 "use strict";
+
+// CHRIST THE KING - TEST MODE
+
+(() => {
+  const TEST_DATE = "2026-11-22";
+
+  const page = window.location.pathname
+    .split("/")
+    .pop()
+    .toLowerCase();
+
+  // Never redirect from the Feast homepage
+  if (page === "christ-the-king.html") {
+    console.log("Feast homepage active. Redirect disabled.");
+    return;
+  }
+
+  // Only redirect from index.html
+  if (page === "" || page === "index.html") {
+    if (TEST_DATE === "2026-11-22") {
+      console.log("Redirecting to Feast homepage...");
+      window.location.replace(
+        new URL("christ-the-king.html", window.location.href).href
+      );
+    }
+  }
+})();
+
+
+// CHRIST THE KING - TEST MODE
+
+
+
 
 // Catholic Discovery — Main Website Script
 // Firebase Firestore, YouTube videos, website statistics,
