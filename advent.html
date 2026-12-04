@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#32121c">
+  <meta name="description" content="Walk through Advent with Catholic Discovery. Follow the four candles, Scripture, prayer and weekly reflections as we prepare for the coming of Christ.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Advent 2026 | Catholic Discovery">
+  <meta property="og:description" content="Prepare the way of the Lord. Journey through Advent with Catholic Discovery.">
+  <title>Advent 2026 | Catholic Discovery</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine:#32121c; --wine2:#4a1928; --wine3:#701f32; --gold:#e8c77d;
+      --gold2:#b88b4d; --cream:#fff8ed; --muted:#d9c9c1; --ink:#28171b;
+      --paper:#f8f0e5; --purple:#624078; --rose:#d78b9a; --green:#294b36;
+      --shadow:0 22px 60px rgba(24,7,13,.22);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit}
+    .site-header{position:absolute;z-index:10;top:0;left:0;width:100%;border-bottom:1px solid rgba(232,199,125,.18);background:rgba(35,12,21,.52);backdrop-filter:blur(12px)}
+    .nav{width:min(1160px,calc(100% - 40px));height:78px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--cream);text-decoration:none;font-family:"Cinzel",serif;font-size:16px;letter-spacing:.04em}
+    .brand-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+}
+    .nav-links{display:flex;align-items:center;gap:25px}
+    .nav-links a{color:#f6e9dc;text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+    .nav-links a:hover{color:var(--gold)}
+    .menu-btn{display:none;background:none;border:1px solid rgba(232,199,125,.5);border-radius:8px;color:var(--cream);padding:9px 12px;font:inherit}
+    .hero{position:relative;min-height:760px;overflow:hidden;display:grid;align-items:center;color:var(--cream);background:
+      radial-gradient(ellipse at 77% 45%,rgba(134,67,65,.25),transparent 34%),
+      radial-gradient(ellipse at 20% 12%,rgba(120,61,66,.22),transparent 35%),
+      linear-gradient(120deg,#210d17 0%,#421624 52%,#24101a 100%)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(232,199,125,.13);border-radius:50%;pointer-events:none}
+    .hero:before{width:600px;height:600px;right:-230px;top:80px}
+    .hero:after{width:420px;height:420px;left:-240px;bottom:-200px}
+    .hero-inner{position:relative;z-index:1;width:min(1160px,calc(100% - 40px));margin:0 auto;padding:140px 0 75px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:55px}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin:0 0 18px}
+    h1,h2,h3{font-family:"Cinzel",serif;font-weight:600}
+    .hero h1{font-size:clamp(42px,6vw,76px);line-height:1.08;letter-spacing:-.025em;margin:0 0 22px;max-width:650px}
+    .hero h1 span{color:var(--gold)}
+    .hero-copy{max-width:520px;color:#e4d4cf;font-size:16px;line-height:1.85;margin:0 0 30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:3px;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-gold{background:var(--gold);color:#32121c}
+    .btn-outline{border:1px solid rgba(255,248,237,.45);color:var(--cream)}
+    .hero-note{margin-top:26px;color:#bca8a3;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    .wreath-panel{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .wreath-heading{color:var(--gold);font-size:10px;letter-spacing:.24em;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+    .wreath{position:relative;width:min(100%,420px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;filter:drop-shadow(0 25px 28px rgba(0,0,0,.28))}
+    .wreath-base{position:absolute;inset:15%;border-radius:50%;border:32px solid #244832;box-shadow:inset 0 0 0 5px #183522,0 0 0 4px #183522, inset 0 0 28px rgba(0,0,0,.4);background:radial-gradient(circle,rgba(232,199,125,.08),transparent 68%)}
+    .leaf{position:absolute;width:24%;height:9%;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#66845a,#1c3d2a 72%);box-shadow:0 4px 7px rgba(0,0,0,.35);z-index:1}
+    .leaf.l1{top:16%;left:36%;transform:rotate(8deg)} .leaf.l2{top:29%;right:7%;transform:rotate(58deg)}
+    .leaf.l3{bottom:17%;right:24%;transform:rotate(140deg)} .leaf.l4{bottom:17%;left:24%;transform:rotate(205deg)}
+    .leaf.l5{top:29%;left:7%;transform:rotate(-58deg)} .leaf.l6{top:48%;left:4%;transform:rotate(-85deg)}
+    .leaf.l7{top:48%;right:4%;transform:rotate(85deg)}
+    .candle{position:absolute;z-index:3;width:31px;height:118px;bottom:49%;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#49305e,#9a7bb5 48%,#4a2c62);box-shadow:inset -6px 0 8px rgba(0,0,0,.2),0 5px 9px rgba(0,0,0,.3);opacity:.9}
+    .candle:after{content:"";position:absolute;bottom:-5px;left:-5px;width:41px;height:9px;border-radius:50%;background:#c49b5c}
+    .candle.c1{left:28%;transform:rotate(-8deg)} .candle.c2{right:28%;transform:rotate(8deg)}
+    .candle.c3{left:28%;bottom:15%;transform:rotate(8deg);background:linear-gradient(90deg,#a34e68,#e5a0ad 48%,#a34e68)}
+    .candle.c4{right:28%;bottom:15%;transform:rotate(-8deg)}
+    .wick{position:absolute;top:-8px;left:14px;width:2px;height:10px;background:#201418}
+    .flame{display:none;position:absolute;top:-36px;left:7px;width:18px;height:29px;border-radius:55% 45% 55% 45%;background:radial-gradient(ellipse at 50% 72%,#fffbd7 0 12%,#ffdf75 32%,#ff9a36 65%,transparent 77%);filter:drop-shadow(0 0 9px rgba(255,178,70,.9));transform-origin:50% 100%;animation:flicker 1.25s ease-in-out infinite alternate}
+    .candle.lit .flame{display:block}
+    @keyframes flicker{from{transform:rotate(-5deg) scale(.95,1);opacity:.88}to{transform:rotate(5deg) scale(1.08,1.1);opacity:1}}
+    .wreath-center{position:relative;z-index:2;width:43%;color:#f5e8d7}
+    .wreath-center .cross{font-family:Georgia,serif;font-size:43px;color:var(--gold);line-height:1}
+    .wreath-center p{font-family:"Cinzel",serif;font-size:11px;letter-spacing:.16em;line-height:1.7;margin:9px 0 0}
+    .wreath-status{margin:0 0 6px;color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+    .wreath-caption{margin:0;color:#e4d4cf;font-size:13px}
+    .section{padding:100px 20px}
+    .container{width:min(1100px,100%);margin:0 auto}
+    .section-heading{text-align:center;max-width:690px;margin:0 auto 52px}
+    .section-heading .eyebrow{color:#956b3d}
+    .section-heading h2{font-size:clamp(30px,4vw,44px);color:var(--wine);margin:0 0 15px}
+    .section-heading p:last-child{color:#77676a;line-height:1.8;margin:0}
+    .journey{background:var(--cream)}
+    .candle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .candle-card{background:#fffdf8;border:1px solid #eadfce;padding:28px 22px;min-height:235px;position:relative}
+    .candle-card .number{font-family:"Cinzel",serif;color:#b38b53;font-size:12px;letter-spacing:.15em}
+    .candle-card h3{color:var(--wine);font-size:21px;margin:12px 0 8px}
+    .candle-card .date{color:#8c7775;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .candle-card p{color:#76686a;font-size:13px;line-height:1.7;margin:14px 0 0}
+    .candle-card.rose{border-top:3px solid var(--rose)}
+    .candle-card:not(.rose){border-top:3px solid var(--purple)}
+    .scripture{background:linear-gradient(135deg,#421725,#27101a);color:var(--cream);text-align:center}
+    .scripture .section-heading{margin-bottom:22px}
+    .scripture .section-heading .eyebrow{color:var(--gold)}
+    .scripture .section-heading h2{color:var(--cream)}
+    .verse{max-width:820px;margin:auto;font-family:"Cinzel",serif;font-size:clamp(23px,3.5vw,36px);line-height:1.55;color:#fff5e8}
+    .verse-ref{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:25px}
+    .prayer-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+    .prayer-symbol{min-height:330px;display:grid;place-items:center;background:linear-gradient(145deg,#4a1b2a,#27111b);color:var(--gold);font-family:Georgia,serif;font-size:100px;position:relative;overflow:hidden}
+    .prayer-symbol:before,.prayer-symbol:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(232,199,125,.2);border-radius:50%}
+    .prayer-symbol:after{width:280px;height:280px}
+    .prayer-copy .eyebrow{color:#956b3d}
+    .prayer-copy h2{font-size:36px;color:var(--wine);margin:0 0 18px}
+    .prayer-copy p{color:#76686a;line-height:1.9}
+    .prayer-text{padding:22px 25px;background:#fffdf8;border-left:3px solid var(--gold2);color:#5f5052!important}
+    .community{background:#eee2d4}
+    .community-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .community-card{padding:35px;background:#fffaf2;border:1px solid #e7d7c4}
+    .community-card h3{font-size:23px;color:var(--wine);margin:0 0 12px}
+    .community-card p{color:#76686a;line-height:1.8;font-size:14px}
+    .community-card a{color:#7b2436;font-weight:700;text-decoration:none}
+    .site-footer{background:#1e0c14;color:#cdbdb5;padding:38px 20px}
+    .footer-inner{width:min(1100px,100%);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-brand{font-family:"Cinzel",serif;color:var(--cream);letter-spacing:.06em}
+    .footer-inner p{font-size:12px;margin:0}
+    .footer-links{display:flex;gap:18px}
+    .footer-links a{font-size:12px;color:#d9c9c1;text-decoration:none}
+    .end-screen{min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#552032,#210d17 72%);color:var(--cream);display:grid;place-items:center;padding:30px;text-align:center}
+    .end-card{max-width:650px}
+    .end-card .cross{font-size:55px;color:var(--gold)}
+    .end-card h1{font-size:clamp(35px,6vw,58px);margin:18px 0;color:var(--cream)}
+    .end-card p{color:#dfcfca;line-height:1.9}
+    .end-card a{display:inline-flex;margin-top:20px;padding:14px 22px;background:var(--gold);color:var(--wine);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+    .countdown-wrap{margin-top:32px;max-width:500px}
+    .countdown-title{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 12px}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .count-unit{padding:13px 7px 11px;text-align:center;border:1px solid rgba(232,199,125,.3);background:rgba(255,248,237,.055);backdrop-filter:blur(5px)}
+    .count-unit strong{display:block;font-family:"Cinzel",serif;font-size:clamp(22px,3vw,32px);font-weight:600;color:var(--cream);font-variant-numeric:tabular-nums}
+    .count-unit span{display:block;margin-top:5px;color:#cdbbb4;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+    .countdown-note{margin:9px 0 0;color:#bca8a3;font-size:11px}
+    .daily-section{background:#fffaf2}
+    .daily-card{max-width:850px;margin:auto;padding:clamp(25px,5vw,48px);background:linear-gradient(135deg,#fffdf8,#f1e5d5);border:1px solid #e5d4bd;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
+    .daily-card h3{font-size:clamp(23px,3vw,32px);color:var(--wine);margin:0 0 10px}
+    .daily-card p{color:#76686a;line-height:1.8;margin:8px 0}
+    .daily-tag{color:#956b3d;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+    .daily-mark{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;border:1px solid #caa96c;color:#956b3d;font-family:"Cinzel",serif;font-size:31px}
+    .journey-progress{max-width:850px;margin:24px auto 0}
+    .progress-meta{display:flex;justify-content:space-between;gap:12px;color:#76686a;font-size:11px;margin-bottom:9px}
+    .progress-track{height:7px;background:#e8dccb;border-radius:20px;overflow:hidden}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#624078,#e8c77d);border-radius:20px;transition:width .5s}
+    .daily-verse{font-family:"Cinzel",serif;color:var(--wine)!important;font-size:18px}
+    .countdown-ended{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    @media(max-width:650px){.daily-card{grid-template-columns:1fr}.daily-mark{width:65px;height:65px;font-size:24px}.count-unit{padding:10px 4px}.count-unit span{font-size:8px}}
+
+    @media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:30px;padding-top:130px}.hero-copy{max-width:650px}.wreath{max-width:350px}.candle-grid{grid-template-columns:repeat(2,1fr)}.prayer-layout{grid-template-columns:1fr;gap:30px}.prayer-symbol{min-height:220px}.nav-links{gap:14px}}
+    @media(max-width:650px){.nav{height:68px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:20px;background:#2b111b;flex-direction:column;align-items:flex-start;border-top:1px solid rgba(232,199,125,.2)}.nav-links.open{display:flex}.hero{min-height:auto}.hero-inner{padding:120px 0 65px}.hero h1{font-size:44px}.section{padding:75px 18px}.candle-grid,.community-grid{grid-template-columns:1fr}.candle-card{min-height:0}.footer-inner{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div id="advent-site">
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#home">
+  <img src="logo.png" alt="Catholic Discovery Logo" class="brand-logo">
+  <span>Catholic Discovery</span>
+</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <div class="nav-links" id="nav-links">
+          <a href="#home">Home</a><a href="#journey">The Journey</a><a href="#scripture">Scripture</a><a href="#prayer">Prayer</a><a href="#community">Connect</a><a href="homily.html">Readings</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <p class="eyebrow">Catholic Discovery presents · Advent 2026</p>
+            <h1>Prepare the Way <span>of the Lord.</span></h1>
+            <p class="hero-copy">A season of waiting, prayer and joyful preparation. As each Sunday arrives, another candle is lit, reminding us that the Light of Christ is drawing near.</p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#journey">Explore the Advent Journey</a>
+              <a class="btn btn-outline" href="#prayer">Pray with Us</a>
+            </div>
+            <div class="countdown-wrap" aria-label="Countdown to Christmas">
+              <p class="countdown-title">The Light of Christmas is coming</p>
+              <div class="countdown" id="christmas-countdown">
+                <div class="count-unit"><strong id="count-days">--</strong><span>Days</span></div>
+                <div class="count-unit"><strong id="count-hours">--</strong><span>Hours</span></div>
+                <div class="count-unit"><strong id="count-minutes">--</strong><span>Minutes</span></div>
+                <div class="count-unit"><strong id="count-seconds">--</strong><span>Seconds</span></div>
+              </div>
+              <p class="countdown-note" id="countdown-note">Counting down to 25 December · Ghana time</p>
+            </div>
+            <p class="hero-note">29 November – 24 December 2026 · Ghana time</p>
+          </div>
+
+          <div class="wreath-panel" aria-label="Interactive Advent wreath">
+            <div class="wreath-heading">The Advent Wreath</div>
+            <div class="wreath">
+              <div class="wreath-base"></div>
+              <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="leaf l4"></span><span class="leaf l5"></span><span class="leaf l6"></span><span class="leaf l7"></span>
+              <div class="candle c1" data-candle="1"><span class="wick"></span><span class="flame"></span></div>
+              <div class="candle c2" data-candle="2"><span class="wick"></span><span class="flame"></span></div>
+              <div class="candle c3" data-candle="3"><span class="wick"></span><span class="flame"></span></div>
+              <div class="candle c4" data-candle="4"><span class="wick"></span><span class="flame"></span></div>
+              <div class="wreath-center"><div class="cross">✝</div><p>COME, LORD<br>JESUS</p></div>
+            </div>
+            <p class="wreath-status" id="wreath-status" aria-live="polite">One candle is shining</p>
+            <p class="wreath-caption" id="wreath-caption">First Sunday of Advent · Hope</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section journey" id="journey">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Four Sundays · One Journey</p>
+            <h2>Let the Light Grow</h2>
+            <p>Each candle marks another week of preparation. The wreath updates automatically according to the date in Ghana (Africa/Accra).</p>
+          </div>
+          <div class="candle-grid">
+            <article class="candle-card"><span class="number">01 · FIRST CANDLE</span><h3>Hope</h3><div class="date">29 November 2026</div><p>We begin in hope, trusting in God's promises and keeping watch for the coming of Christ.</p></article>
+            <article class="candle-card"><span class="number">02 · SECOND CANDLE</span><h3>Peace</h3><div class="date">6 December 2026</div><p>We prepare the way of the Lord by turning back to God and becoming instruments of peace.</p></article>
+            <article class="candle-card rose"><span class="number">03 · GAUDETE SUNDAY</span><h3>Joy</h3><div class="date">13 December 2026</div><p>The rose candle invites us to rejoice because the Lord is near.</p></article>
+            <article class="candle-card"><span class="number">04 · FOURTH CANDLE</span><h3>Love</h3><div class="date">20 December 2026</div><p>As Christmas draws near, we remember the love of God made visible in Jesus Christ.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section daily-section" id="daily-advent">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">A Small Step Each Day</p>
+            <h2>Today's Advent Moment</h2>
+            <p>A simple daily Scripture and action to help you prepare room in your heart for Jesus.</p>
+          </div>
+          <article class="daily-card">
+            <div>
+              <span class="daily-tag" id="daily-label">YOUR ADVENT REFLECTION</span>
+              <h3 id="daily-title">Make room for Christ</h3>
+              <p class="daily-verse" id="daily-verse">“Prepare the way of the Lord.”</p>
+              <p id="daily-action">Choose one small act of kindness today.</p>
+            </div>
+            <div class="daily-mark" aria-hidden="true">✦</div>
+          </article>
+          <div class="journey-progress">
+            <div class="progress-meta"><span>Our Advent journey</span><strong id="journey-progress-label">Day 1 of 26</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Advent journey progress" aria-valuemin="0" aria-valuemax="26" aria-valuenow="1" id="journey-progress"><div class="progress-fill" id="journey-progress-fill"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section scripture" id="scripture">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">A Word to Guide Us</p>
+            <h2>Stay Awake in Hope</h2>
+          </div>
+          <p class="verse">“Come, let us walk in the light of the Lord.”</p>
+          <p class="verse-ref">Isaiah 2:5</p>
+        </div>
+      </section>
+
+      <section class="section" id="prayer">
+        <div class="container prayer-layout">
+          <div class="prayer-symbol" aria-hidden="true">✝</div>
+          <div class="prayer-copy">
+            <p class="eyebrow">Pause · Reflect · Pray</p>
+            <h2>An Advent Prayer</h2>
+            <p class="prayer-text">Heavenly Father, as we journey through this holy season of Advent, prepare our hearts for the coming of Your Son. Increase our hope, deepen our peace, renew our joy, and fill us with Your love. May the light of each candle remind us to walk closer to Christ and to share His light with others. Through Jesus Christ our Lord. Amen.</p>
+            <p>Take a quiet moment today to pray, read the Gospel, and make room for Christ in your heart.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section community" id="community">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Walk With Catholic Discovery</p>
+            <h2>Keep Growing in Faith</h2>
+            <p>Stay connected throughout Advent with Scripture, reflections, prayer and Catholic faith content.</p>
+          </div>
+          <div class="community-grid">
+            <article class="community-card"><h3>Watch and Reflect</h3><p>Join Catholic Discovery for faith-filled videos and reflections during this season of preparation.</p><a href="https://www.youtube.com/@CTF-q5l" target="_blank" rel="noopener">Visit our YouTube channel →</a></article>
+            <article class="community-card"><h3>Discover More</h3><p>Continue your journey with daily readings, homilies, prayer and updates from Catholic Discovery.</p><a href="https://catholic-discovery-site.micnu123.workers.dev/" target="_blank" rel="noopener">Visit Catholic Discovery →</a></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">✝ Catholic Discovery</div>
+        <p>Discover Christ. Grow in Faith. Walk in Hope.</p>
+        <div class="footer-links"><a href="https://www.youtube.com/@CTF-q5l" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/catho.licdiscovery" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/14XnuJQmYFW" target="_blank" rel="noopener">Facebook</a></div>
+        <p>© 2026 Catholic Discovery</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const adventStart = Date.UTC(2026, 10, 29);
+      const christmasStart = Date.UTC(2026, 11, 25, 0, 0, 0); // Midnight in Ghana (UTC+0).
+      const adventDays = 26;
+      const dailyMoments = [
+        ["Begin with hope","“Come, let us walk in the light of the Lord.” — Isaiah 2:5","Begin today with a short prayer of hope. Entrust one worry to God."],
+        ["Make room for God","“Prepare the way of the Lord.” — Mark 1:3","Set aside five quiet minutes for prayer without distractions."],
+        ["Offer a kind word","“Encourage one another.” — 1 Thessalonians 5:11","Give someone a sincere word of encouragement."],
+        ["Choose peace","“Blessed are the peacemakers.” — Matthew 5:9","Take the first step to make peace with someone."],
+        ["Listen to the Word","“Your word is a lamp for my feet.” — Psalm 119:105","Read a short passage from the Gospel and reflect on one sentence."],
+        ["Serve quietly","“The greatest among you must be your servant.” — Matthew 23:11","Do one helpful thing without expecting recognition."],
+        ["Prepare the way","“Make his paths straight.” — Mark 1:3","Remove one distraction that keeps you from prayer."],
+        ["Be a light","“You are the light of the world.” — Matthew 5:14","Bring light to someone's day through a thoughtful action."],
+        ["Practice patience","“Love is patient.” — 1 Corinthians 13:4","Respond gently today, especially when something is frustrating."],
+        ["Give thanks","“Give thanks in all circumstances.” — 1 Thessalonians 5:18","Name three blessings and thank God for them."],
+        ["Welcome the stranger","“I was a stranger and you welcomed me.” — Matthew 25:35","Make someone feel included and welcomed."],
+        ["Trust God's promise","“For nothing will be impossible with God.” — Luke 1:37","Bring a difficult situation to God in prayer."],
+        ["Rejoice in the Lord","“Rejoice in the Lord always.” — Philippians 4:4","Share a little joy with someone who needs encouragement."],
+        ["Choose generosity","“God loves a cheerful giver.” — 2 Corinthians 9:7","Share your time, attention or resources with someone."],
+        ["Forgive from the heart","“Forgive, and you will be forgiven.” — Luke 6:37","Pray for the grace to forgive someone."],
+        ["Be present","“Be still, and know that I am God.” — Psalm 46:10","Put aside your phone for a few minutes and be present to God or family."],
+        ["Care for the vulnerable","“Whatever you did for one of the least...” — Matthew 25:40","Look for one practical way to help a person in need."],
+        ["Speak with love","“Let all that you do be done in love.” — 1 Corinthians 16:14","Before speaking, ask whether your words are kind and helpful."],
+        ["Renew your heart","“Create in me a clean heart, O God.” — Psalm 51:10","Ask God to help you begin again in one area of your life."],
+        ["Rejoice in God's nearness","“The Lord is near.” — Philippians 4:5","Pause and remember that God is with you in this moment."],
+        ["Welcome Christ","“Behold, I stand at the door and knock.” — Revelation 3:20","Make a little more room for Jesus in your daily routine."],
+        ["Love through action","“Let us love, not in word or speech, but in truth and action.” — 1 John 3:18","Show love through one concrete act of service."],
+        ["Prepare with Mary","“Let it be with me according to your word.” — Luke 1:38","Pray a Hail Mary and ask for a willing heart."],
+        ["Keep watch","“Stay awake!” — Matthew 24:42","End the day with a quiet examination of your heart."],
+        ["Make room for Jesus","“Today a Saviour has been born to you.” — Luke 2:11","Prepare your heart to celebrate the birth of Christ with gratitude."],
+        ["Wait with love","“The Word became flesh and lived among us.” — John 1:14","Spend a moment in silence and welcome Jesus with love."]
+      ];
+
+      function accraDateParts() {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Africa/Accra", year: "numeric", month: "2-digit", day: "2-digit"
+        }).formatToParts(new Date());
+        const result = {};
+        for (const part of parts) if (part.type !== "literal") result[part.type] = part.value;
+        return result;
+      }
+      function accraMidnightTimestamp() {
+        const p = accraDateParts();
+        return Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day));
+      }
+      const today = accraMidnightTimestamp();
+
+      // This seasonal page is intentionally hidden after Advent ends on 24 December.
+      if (today >= christmasStart) {
+        document.body.innerHTML = `
+          <main class="end-screen">
+            <div class="end-card">
+              <div class="cross" aria-hidden="true">✝</div>
+              <p class="eyebrow">Catholic Discovery · Advent 2026</p>
+              <h1>Advent has ended.</h1>
+              <p>Thank you for journeying with us through this holy season of hope, peace, joy and love. May the light of Christ remain in your heart throughout the Christmas season.</p>
+              <a href="https://catholic-discovery-site.micnu123.workers.dev/">Continue to Catholic Discovery</a>
+            </div>
+          </main>`;
+        return;
+      }
+
+      const elapsed = Math.floor((today - adventStart) / 86400000);
+      const candlesLit = elapsed < 0 ? 0 : Math.min(4, Math.floor(elapsed / 7) + 1);
+      document.querySelectorAll("[data-candle]").forEach((candle, index) => {
+        candle.classList.toggle("lit", index < candlesLit);
+      });
+
+      const labels = [
+        ["First Sunday of Advent", "Hope"],
+        ["Second Sunday of Advent", "Peace"],
+        ["Third Sunday of Advent · Gaudete", "Joy"],
+        ["Fourth Sunday of Advent", "Love"]
+      ];
+      const status = document.getElementById("wreath-status");
+      const caption = document.getElementById("wreath-caption");
+      if (candlesLit === 0) {
+        status.textContent = "Advent begins 29 November";
+        caption.textContent = "Prepare your heart for the coming of Christ";
+      } else {
+        status.textContent = `${candlesLit} ${candlesLit === 1 ? "candle is" : "candles are"} shining`;
+        caption.textContent = `${labels[candlesLit - 1][0]} · ${labels[candlesLit - 1][1]}`;
+      }
+
+      // Live countdown to Christmas Day at midnight in Ghana.
+      function updateCountdown() {
+        const remaining = christmasStart - Date.now();
+        const countdown = document.getElementById("christmas-countdown");
+        if (remaining <= 0) {
+          countdown.innerHTML = '<div class="countdown-ended">Merry Christmas!</div>';
+          document.getElementById("countdown-note").textContent = "The celebration of the Nativity of the Lord is here.";
+          return;
+        }
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        document.getElementById("count-days").textContent = String(days).padStart(2, "0");
+        document.getElementById("count-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("count-minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("count-seconds").textContent = String(seconds).padStart(2, "0");
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      // Daily Advent reflection and action, selected by Ghana calendar date.
+      const dayNumber = Math.max(0, Math.min(adventDays - 1, elapsed));
+      const moment = dailyMoments[Math.min(dailyMoments.length - 1, dayNumber)];
+      document.getElementById("daily-label").textContent = `ADVENT DAY ${dayNumber + 1} · DAILY REFLECTION`;
+      document.getElementById("daily-title").textContent = moment[0];
+      document.getElementById("daily-verse").textContent = moment[1];
+      document.getElementById("daily-action").textContent = moment[2];
+      const progressValue = Math.max(0, Math.min(adventDays, elapsed + 1));
+      document.getElementById("journey-progress-label").textContent = `Day ${progressValue} of ${adventDays}`;
+      document.getElementById("journey-progress-fill").style.width = `${(progressValue / adventDays) * 100}%`;
+      document.getElementById("journey-progress").setAttribute("aria-valuenow", String(progressValue));
+
+      const menuButton = document.querySelector(".menu-btn");
+      const navLinks = document.querySelector(".nav-links");
+      menuButton.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+      });
+      navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }));
+    })();
+  </script>
+</body>
+</html>

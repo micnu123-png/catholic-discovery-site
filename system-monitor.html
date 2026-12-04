@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0a">
+  <title>System Monitor | Catholic Discovery</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b0a;
+      --panel: #101613;
+      --border: #26372c;
+      --green: #63ff91;
+      --muted: #8a9c90;
+      --red: #ff6969;
+      --gold: #e9c46a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: #e6f1e9;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    button, input { font: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #18231b;
+      color: var(--green);
+      padding: 11px 15px;
+      border-radius: 7px;
+    }
+
+    button:hover { border-color: var(--green); }
+    button:disabled { opacity: .5; cursor: wait; }
+
+    input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #080d0a;
+      color: white;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--green); }
+
+    header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand { color: var(--green); font-size: 19px; font-weight: bold; }
+    .subtitle { color: var(--muted); font-size: 12px; margin-top: 5px; }
+
+    main { max-width: 1100px; margin: auto; padding: 24px 16px 50px; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .login { max-width: 420px; margin: 45px auto; }
+    h1 { font-size: 22px; margin-top: 0; }
+    h2 { font-size: 15px; color: var(--green); margin-top: 0; }
+    label { display: block; color: var(--muted); font-size: 12px; margin: 16px 0; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+    .message { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 14px; }
+    .error { color: var(--red); }
+    .success { color: var(--green); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .metric {
+      background: #0a100c;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 17px;
+      min-width: 0;
+    }
+
+    .metric-name { color: var(--muted); font-size: 12px; }
+    .metric-value { font-size: 20px; margin-top: 12px; overflow-wrap: anywhere; }
+    .metric-detail { color: var(--muted); font-size: 11px; margin-top: 8px; }
+
+    .status { color: var(--gold); }
+    .status.online { color: var(--green); }
+    .status.offline { color: var(--red); }
+
+    .log {
+      background: #070a08;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      min-height: 100px;
+      max-height: 300px;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .hidden { display: none !important; }
+    footer { color: var(--muted); font-size: 11px; text-align: center; padding: 20px; }
+    a { color: var(--green); }
+
+    @media (max-width: 500px) {
+      header { padding: 16px; }
+      main { padding: 16px 12px 35px; }
+      .panel { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">CATHOLIC DISCOVERY // MONITOR</div>
+      <div class="subtitle">Website diagnostics console</div>
+    </div>
+    <div id="connectionLabel" class="subtitle">AUTHENTICATION REQUIRED</div>
+  </header>
+
+  <main>
+    <section id="loginPanel" class="panel login">
+      <h1>Administrator Login</h1>
+      <p class="message">Sign in with your authorized Firebase account to access the dashboard.</p>
+
+      <form id="loginForm">
+        <label>
+          Email address
+          <input id="email" type="email" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button id="loginButton" type="submit">Sign in</button>
+      </form>
+
+      <div class="actions">
+        <button id="resetButton" type="button">Reset password</button>
+      </div>
+      <p id="loginMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="panel">
+        <h1>System Overview</h1>
+        <p class="message">Signed in as <span id="accountEmail"></span></p>
+        <div class="actions">
+          <button id="checkButton" type="button">Run diagnostics</button>
+          <button id="logoutButton" type="button">Sign out</button>
+        </div>
+        <p id="lastChecked" class="message">No diagnostic checks have run yet.</p>
+      </div>
+
+      <div class="grid">
+        <div class="metric">
+          <div class="metric-name">WEBSITE</div>
+          <div id="siteStatus" class="metric-value status">NOT CHECKED</div>
+          <div id="siteDetail" class="metric-detail">Homepage response</div>
+        </div>
+        <div class="metric">
+          <div class="metric-name">API /api/stats</div>
+          <div id="apiStatus" class="metric-value status">NOT CHECKED</div>
+          <div id="apiDetail" class="metric-detail">Endpoint response</div>
+        </div>
+        <div class="metric">
+          <div class="metric-name">LATEST RESPONSE TIME</div>
+          <div id="latency" class="metric-value">--</div>
+          <div class="metric-detail">Browser-measured request time</div>
+        </div>
+        <div class="metric">
+          <div class="metric-name">AUTOMATIC CHECKS</div>
+          <div class="metric-value status online">EVERY 60 SEC</div>
+          <div class="metric-detail">While the dashboard is open</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h2>Diagnostic Log</h2>
+        <div id="logs" class="log" role="log" aria-live="polite">[SYSTEM] Waiting for diagnostics...</div>
+        <div class="actions">
+          <button id="clearLogButton" type="button">Clear log</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Monitor Information</h2>
+        <p class="message">
+          Target: <a href="https://catholic-discovery-site.micnu123.workers.dev/"
+          target="_blank" rel="noopener noreferrer">Catholic Discovery website</a>
+        </p>
+        <p class="message">
+          This dashboard checks HTTP responses from the homepage and /api/stats.
+          A successful HTTP response does not guarantee every backend service is healthy.
+        </p>
+        <p class="message">
+          It does not inspect your server's CPU, RAM, database, or YouTube API status.
+          No passwords or Firebase tokens are written to the diagnostic log.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>CATHOLIC DISCOVERY • PRIVATE ADMIN TOOL</footer>
+
+  <script type="module">
+    import { firebaseConfig } from "./firebase-config.js";
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    const loginPanel = $("loginPanel");
+    const dashboard = $("dashboard");
+    const loginForm = $("loginForm");
+    const loginButton = $("loginButton");
+    const loginMessage = $("loginMessage");
+    const connectionLabel = $("connectionLabel");
+
+    const SITE_URL = "https://catholic-discovery-site.micnu123.workers.dev";
+    const CHECK_INTERVAL_MS = 60_000;
+
+    let auth;
+    let checkTimer = null;
+    let checking = false;
+    let currentUser = null;
+
+    function showMessage(element, message, type = "") {
+      element.textContent = message;
+      element.className = "message " + type;
+    }
+
+    function log(message, type = "") {
+      const logs = $("logs");
+      const time = new Date().toLocaleTimeString();
+      const line = document.createElement("div");
+      line.textContent = `[${time}] ${message}`;
+      if (type) line.className = type;
+      logs.appendChild(line);
+      while (logs.children.length > 100) {
+        logs.removeChild(logs.firstChild);
+      }
+      logs.scrollTop = logs.scrollHeight;
+    }
+
+    function setStatus(id, state, detailId, detail) {
+      const element = $(id);
+      element.textContent = state;
+      element.className = "metric-value status";
+      if (state === "ONLINE") element.classList.add("online");
+      if (state === "OFFLINE" || state === "ERROR") {
+        element.classList.add("offline");
+      }
+      $(detailId).textContent = detail;
+    }
+
+    async function checkEndpoint(name, url, statusId, detailId) {
+      const start = performance.now();
+
+      try {
+        const response = await fetch(url, {
+          method: "GET",
+          cache: "no-store",
+          credentials: "omit",
+          redirect: "follow"
+        });
+
+        const elapsed = Math.round(performance.now() - start);
+        const ok = response.ok;
+
+        setStatus(
+          statusId,
+          ok ? "ONLINE" : "ERROR",
+          detailId,
+          `HTTP ${response.status} • ${elapsed} ms`
+        );
+
+        log(
+          `${name}: HTTP ${response.status} (${elapsed} ms)`,
+          ok ? "success" : "error"
+        );
+
+        return { ok, elapsed };
+      } catch (error) {
+        const elapsed = Math.round(performance.now() - start);
+        setStatus(statusId, "OFFLINE", detailId, "Request failed");
+        log(`${name}: request failed (${elapsed} ms)`, "error");
+        return { ok: false, elapsed };
+      }
+    }
+
+    async function refreshDiagnostics() {
+      if (!currentUser || checking) return;
+
+      checking = true;
+      $("checkButton").disabled = true;
+      $("lastChecked").textContent = "Diagnostics running...";
+      log("Starting diagnostics...");
+
+      try {
+        const results = await Promise.all([
+          checkEndpoint("Homepage", `${SITE_URL}/`, "siteStatus", "siteDetail"),
+          checkEndpoint("Stats API", `${SITE_URL}/api/stats`, "apiStatus", "apiDetail")
+        ]);
+
+        $("latency").textContent = `${Math.max(...results.map(r => r.elapsed))} ms`;
+        $("lastChecked").textContent =
+          `Last checked: ${new Date().toLocaleString()}`;
+        log("Diagnostics completed.");
+      } finally {
+        checking = false;
+        $("checkButton").disabled = false;
+      }
+    }
+
+    function stopAutomaticChecks() {
+      if (checkTimer !== null) {
+        clearInterval(checkTimer);
+        checkTimer = null;
+      }
+    }
+
+    function startAutomaticChecks() {
+      stopAutomaticChecks();
+      checkTimer = setInterval(refreshDiagnostics, CHECK_INTERVAL_MS);
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      loginButton.disabled = true;
+      showMessage(loginMessage, "Signing in...");
+
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          $("email").value.trim(),
+          $("password").value
+        );
+        $("password").value = "";
+        showMessage(loginMessage, "");
+      } catch (error) {
+        // Avoid exposing detailed account information.
+        showMessage(
+          loginMessage,
+          "Sign-in failed. Check your credentials and Firebase Authentication settings.",
+          "error"
+        );
+      } finally {
+        loginButton.disabled = false;
+      }
+    });
+
+    $("resetButton").addEventListener("click", async () => {
+      const email = $("email").value.trim();
+      if (!email) {
+        showMessage(loginMessage, "Enter your email address first.");
+        $("email").focus();
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showMessage(
+          loginMessage,
+          "If this account is registered, a password reset email may arrive shortly.",
+          "success"
+        );
+      } catch {
+        showMessage(
+          loginMessage,
+          "Could not request a reset. Check your email and Firebase settings.",
+          "error"
+        );
+      }
+    });
+
+    $("logoutButton").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    $("checkButton").addEventListener("click", refreshDiagnostics);
+
+    $("clearLogButton").addEventListener("click", () => {
+      $("logs").replaceChildren();
+      log("Log cleared.");
+    });
+
+    try {
+      if (
+        !firebaseConfig ||
+        !firebaseConfig.apiKey ||
+        firebaseConfig.apiKey === "YOUR_FIREBASE_WEB_API_KEY" ||
+        !firebaseConfig.projectId ||
+        firebaseConfig.projectId === "YOUR_FIREBASE_PROJECT_ID" ||
+        !firebaseConfig.appId ||
+        firebaseConfig.appId === "YOUR_FIREBASE_WEB_APP_ID"
+      ) {
+        throw new Error("Firebase configuration placeholders have not been replaced.");
+      }
+
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+
+        if (user) {
+          loginPanel.classList.add("hidden");
+          dashboard.classList.remove("hidden");
+          $("accountEmail").textContent = user.email || "Authenticated account";
+          connectionLabel.textContent = "AUTHENTICATED";
+          connectionLabel.className = "subtitle success";
+          log("Authenticated session established.", "success");
+          refreshDiagnostics();
+          startAutomaticChecks();
+        } else {
+          stopAutomaticChecks();
+          dashboard.classList.add("hidden");
+          loginPanel.classList.remove("hidden");
+          $("accountEmail").textContent = "";
+          connectionLabel.textContent = "AUTHENTICATION REQUIRED";
+          connectionLabel.className = "subtitle";
+        }
+      });
+    } catch (error) {
+      loginButton.disabled = true;
+      showMessage(
+        loginMessage,
+        "Firebase setup error. Check firebase-config.js and the browser console.",
+        "error"
+      );
+      connectionLabel.textContent = "CONFIGURATION ERROR";
+      connectionLabel.className = "subtitle error";
+      console.error("Monitor initialization failed:", error);
+    }
+  </script>
+</body>
+</html>
