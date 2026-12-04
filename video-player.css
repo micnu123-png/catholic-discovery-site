@@ -1,0 +1,78 @@
+
+/* =========================================
+   CATHOLIC DISCOVERY - VIDEO PLAYER
+   Christ the King Special Homepage
+========================================= */
+
+.featured-video {
+  width: 100%;
+  max-width: 1500px;
+  margin: 45px auto;
+  padding: 0 15px;
+}
+
+.video-frame {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-caption {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* Large desktop screens */
+@media (min-width: 1400px) {
+  .featured-video {
+    max-width: 1500px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .featured-video {
+    padding: 0 10px;
+  }
+
+  .video-embed {
+    border-radius: 14px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+  .featured-video {
+    padding: 0;
+    margin: 25px auto;
+  }
+
+  .video-embed {
+    border-radius: 8px;
+  }
+
+  .video-caption {
+    font-size: 13px;
+  }
+}
