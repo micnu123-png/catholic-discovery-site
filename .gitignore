@@ -4,3 +4,9 @@
 !.dev.vars.example
 .env*
 !.env.example
+<<<<<<< HEAD
+# Private Firebase credentials
+admin/serviceAccountKey.json
+admin/service.json
+=======
+>>>>>>> origin/main

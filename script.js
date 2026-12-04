@@ -1,4 +1,60 @@
 
+<<<<<<< HEAD
+"use strict";
+
+
+(function seasonalRedirect() {
+    const currentPage = window.location.pathname;
+
+    // Only redirect from the homepage
+    const isHomepage =
+        currentPage === "/" ||
+        currentPage.endsWith("/index.html");
+
+    if (!isHomepage) return;
+
+    // Get the current date in Ghana
+    const ghanaDate = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Accra",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+
+    // Special event: 11 December 2026
+    if (ghanaDate === "2026-12-11") {
+        window.location.replace("event.html");
+        return;
+    }
+
+    // Advent: 4–24 December 2026
+    if (ghanaDate >= "2026-12-04" && ghanaDate < "2026-12-25") {
+        window.location.replace("advent.html");
+        return;
+    }
+
+    // Christmas: 25 December 2026 onwards
+    if (ghanaDate >= "2026-12-25") {
+        window.location.replace("christmas.html");
+    }
+})();
+
+// TEMPORARY FEAST OF CHRIST THE KING HOMEPAGE
+// Add this at the VERY TOP of script.js.
+
+(() => {
+  const todayInGhana = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Accra',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+
+  if (todayInGhana === '2026-11-22') {
+    window.location.replace('./christ-the-king.html');
+  }
+})();
+=======
 
 
 "use strict";
@@ -37,6 +93,7 @@
 
 
 
+>>>>>>> origin/main
 // Catholic Discovery — Main Website Script
 // Firebase Firestore, YouTube videos, website statistics,
 // daily readings, prayer, navigation, and theme settings.
